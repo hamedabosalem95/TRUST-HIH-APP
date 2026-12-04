@@ -24,4 +24,22 @@
       b.onclick=function(){location.href="launcher.html#pick"};document.body.appendChild(b);
     }catch(e){}
   });
+  /* إعداد عنوان السيرفر داخل شاشة الدخول (أندرويد) */
+  window.addEventListener("DOMContentLoaded",function(){
+    try{
+      if(!/launcher\.html|index\.html|\/$/.test(location.pathname))return;
+      var cur="";try{var a=JSON.parse(localStorage.getItem("srv_urls")||"[]");cur=(a||[]).join("، ")}catch(e){}
+      var b=document.createElement("button");b.type="button";b.textContent="⚙ عنوان السيرفر";
+      b.style.cssText="position:fixed;bottom:40px;left:50%;transform:translateX(-50%);z-index:2147483647;padding:8px 16px;font:600 13px Tahoma,Arial,sans-serif;color:#fff;background:rgba(14,42,59,.85);border:1px solid rgba(255,255,255,.4);border-radius:16px";
+      b.onclick=function(){
+        var v=window.prompt("اكتب عنوان السيرفر (مثال: 192.168.1.247:3000). يمكن إدخال أكثر من عنوان مفصولة بفاصلة.",cur||"192.168.1.247:3000");
+        if(v===null)return;
+        var l=v.split(/[,،\s]+/).map(function(x){return x.trim()}).filter(Boolean).map(function(x){return /^https?:\/\//.test(x)?x:"http://"+x});
+        if(!l.length)return;
+        try{localStorage.setItem("srv_urls",JSON.stringify(l))}catch(e){}
+        location.reload();
+      };
+      document.body.appendChild(b);
+    }catch(e){}
+  });
 })();
